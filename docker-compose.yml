@@ -1,0 +1,13 @@
+services:
+  ticket:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: itmo-ticket:baseline
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
